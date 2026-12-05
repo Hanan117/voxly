@@ -1,0 +1,364 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Voxly — Hear</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="b5b47ad5648e6007===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'paper': '#f4f1ea',
+        'on-paper': '#141414',
+        'ink': '#141414',
+        'on-ink': '#f4f1ea',
+        'surface': '#fbfaf6',
+        'on-surface': '#141414',
+        'surface-muted': '#ece8df',
+        'on-surface-muted': '#57534d',
+        'mute': '#615d56',
+        'on-mute': '#fbfaf6',
+        'outline': '#d6d1c7',
+        'highlight': '#ffe066',
+        'on-highlight': '#141414',
+        'primary': '#141414',
+        'on-primary': '#f4f1ea',
+        'success': '#137a55',
+        'on-success': '#ffffff',
+        'error': '#c92a2a',
+        'on-error': '#ffffff',
+        'warning': '#b45309',
+        'on-warning': '#ffffff',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter Tight"', 'sans-serif'],
+        'headline': ['"Inter Tight"', 'sans-serif'],
+        'title': ['"Inter Tight"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['72px', { lineHeight: '74px', letterSpacing: '-3.2px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '34px', letterSpacing: '-1.4px', fontWeight: '500' }],
+        'headline-lg': ['48px', { lineHeight: '52px', letterSpacing: '-1.6px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.8px', fontWeight: '600' }],
+        'title-lg': ['25px', { lineHeight: '22px', letterSpacing: '-1px', fontWeight: '700' }],
+        'title-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'spring-pop': '420ms',
+        'ease-out-expo': '500ms',
+        'state-change': '180ms',
+      },
+      transitionDelay: {
+        'spring-pop': '0ms',
+        'ease-out-expo': '0ms',
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'spring-pop': 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+        'ease-out-expo': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-ink font-body min-h-[1024px] w-full antialiased selection:bg-highlight selection:text-on-highlight" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <div class="min-h-[1024px] w-full flex flex-col md:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Mobile Top Bar -->
+    <header class="md:hidden flex items-center justify-between px-gutter-md py-gutter-sm bg-paper border-b border-outline">
+      <a href="library.html" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-ink">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+        <span>Library</span>
+      </a>
+      <span class="font-title text-title-md text-ink">Hear</span>
+      <span class="font-label text-label-sm text-mute tabular-nums">1 / 20</span>
+    </header>
+
+    <!-- Left Sidebar (matches Library Fresh, Vocab & Say shell) -->
+    <aside class="hidden md:flex md:w-60 md:shrink-0 md:min-h-[1024px] flex-col justify-between bg-paper border-r border-outline p-gutter-lg" data-stitch-vh="md:min-h-[1024px]===md:min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <a href="index.html" class="flex flex-col gap-gutter-xs">
+          <span class="font-title text-title-lg text-ink">Voxly</span>
+          <span class="font-label text-label-sm text-mute">Hear it. Say it. Own it.</span>
+        </a>
+
+        <nav aria-label="Navigasi Library" class="flex flex-col gap-gutter-xs">
+          <a href="library.html" class="inline-flex items-center gap-gutter-sm w-full px-gutter-md h-11 rounded-full text-ink hover:bg-surface-muted font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">local_library</span>
+            <span data-design-text-token="label-lg">Library</span>
+          </a>
+          <a href="vocab.html" class="inline-flex items-center justify-between w-full px-gutter-md h-11 rounded-full text-ink hover:bg-surface-muted font-label text-label-lg transition-colors">
+            <span class="inline-flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu_book</span>
+              <span data-design-text-token="label-lg">Vocab</span>
+            </span>
+            <span class="font-label text-label-sm text-mute tabular-nums">200</span>
+          </a>
+          <a href="say.html" class="inline-flex items-center justify-between w-full px-gutter-md h-11 rounded-full text-ink hover:bg-surface-muted font-label text-label-lg transition-colors">
+            <span class="inline-flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">mic</span>
+              <span data-design-text-token="label-lg">Say</span>
+            </span>
+            <span class="font-label text-label-sm text-mute tabular-nums">10</span>
+          </a>
+          <a href="#hear" aria-current="page" class="inline-flex items-center justify-between w-full px-gutter-md h-11 rounded-full bg-primary text-on-primary font-label text-label-lg">
+            <span class="inline-flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">headphones</span>
+              <span data-design-text-token="label-lg">Hear</span>
+            </span>
+            <span class="font-label text-label-sm opacity-80 tabular-nums">20</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-gutter-lg border-t border-outline flex items-center justify-between text-mute">
+        <a href="index.html" class="font-label text-label-sm hover:text-ink transition-colors">Ruang Latihan</a>
+        <a href="login.html" class="font-label text-label-sm hover:text-ink transition-colors">Masuk</a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-w-0 p-gutter-md sm:p-gutter-xl max-w-5xl mx-auto w-full flex flex-col gap-gutter-xl">
+
+      <!-- Page Header -->
+      <header class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md pb-gutter-lg border-b border-outline">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-mute uppercase">Pilar 3 · Listening (20 Soal)</span>
+          <h1 class="font-headline text-headline-lg-mobile sm:text-headline-lg text-ink" data-design-text-token="headline-lg">Hear</h1>
+          <p class="font-body text-body-md text-mute text-balance" data-design-text-token="body-md">
+            Putar audio maksimal 3x, lalu klik kata yang berbeda dari ucapan pembicara (+1 / -1).
+          </p>
+        </div>
+        <span class="inline-flex items-center h-9 px-gutter-md rounded-full bg-paper border border-outline font-label text-label-sm text-ink tabular-nums shrink-0">Soal 1 / 20 · CEFR B1</span>
+      </header>
+
+      <!-- Active Exercise Card (US-3.1, US-3.2) -->
+      <section aria-label="Soal mendengarkan aktif" class="bg-paper border border-outline rounded-lg p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-lg">
+
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <button type="button" id="hear-play-btn" class="inline-flex items-center gap-gutter-sm h-11 px-gutter-lg rounded-full bg-surface border border-outline font-label text-label-lg text-ink hover:bg-surface-muted transition-colors disabled:opacity-40 disabled:pointer-events-none">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">play_arrow</span>
+            <span id="hear-play-label" class="tabular-nums">Putar Audio (3x tersisa)</span>
+          </button>
+
+          <span id="hear-counter" class="font-label text-label-lg text-ink tabular-nums">Anda menandai: 1 kata</span>
+        </div>
+
+        <!-- Clickable <button> Words (PRD §10.1) -->
+        <div id="hear-words" class="flex flex-wrap gap-gutter-xs p-gutter-lg rounded-md bg-surface border border-outline font-body text-body-lg leading-loose">
+          <button type="button" data-idx="0" aria-pressed="false" class="hear-word px-1.5 py-0.5 rounded DEFAULT hover:bg-surface-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink">The</button>
+          <button type="button" data-idx="1" aria-pressed="false" class="hear-word px-1.5 py-0.5 rounded DEFAULT hover:bg-surface-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink">researcher</button>
+          <button type="button" data-idx="2" aria-pressed="false" class="hear-word px-1.5 py-0.5 rounded DEFAULT hover:bg-surface-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink">found</button>
+          <button type="button" data-idx="3" aria-pressed="true" class="hear-word px-1.5 py-0.5 rounded DEFAULT bg-highlight text-on-highlight font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink">abandon</button>
+          <button type="button" data-idx="4" aria-pressed="false" class="hear-word px-1.5 py-0.5 rounded DEFAULT hover:bg-surface-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink">evidence</button>
+          <button type="button" data-idx="5" aria-pressed="false" class="hear-word px-1.5 py-0.5 rounded DEFAULT hover:bg-surface-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink">to</button>
+          <button type="button" data-idx="6" aria-pressed="false" class="hear-word px-1.5 py-0.5 rounded DEFAULT hover:bg-surface-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink">support</button>
+          <button type="button" data-idx="7" aria-pressed="false" class="hear-word px-1.5 py-0.5 rounded DEFAULT hover:bg-surface-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink">the</button>
+          <button type="button" data-idx="8" aria-pressed="false" class="hear-word px-1.5 py-0.5 rounded DEFAULT hover:bg-surface-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink">new</button>
+          <button type="button" data-idx="9" aria-pressed="false" class="hear-word px-1.5 py-0.5 rounded DEFAULT hover:bg-surface-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink">climate</button>
+          <button type="button" data-idx="10" aria-pressed="false" class="hear-word px-1.5 py-0.5 rounded DEFAULT hover:bg-surface-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink">theory.</button>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-outline">
+          <span class="font-label text-label-sm text-mute">Benar: +1 · Salah klik: -1 · Minimal skor: 0</span>
+          <button type="button" id="hear-submit-btn" class="h-11 px-gutter-lg rounded-full bg-primary text-on-primary font-label text-label-lg transition-transform duration-spring-pop ease-spring-pop hover:scale-[1.02] disabled:opacity-40 disabled:pointer-events-none">
+            Submit Jawaban
+          </button>
+        </div>
+      </section>
+
+      <!-- Feedback Table (US-3.3 & PRD §10.4) -->
+      <section id="hear-feedback-card" aria-label="Hasil penilaian Hear" class="bg-paper border border-outline rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <h2 class="font-headline text-title-md text-ink">Umpan Balik Penilaian</h2>
+          <span id="hear-score-badge" class="inline-flex items-center h-9 px-gutter-md rounded-full bg-primary text-on-primary font-label text-label-lg tabular-nums">Skor: 1</span>
+        </div>
+
+        <div class="overflow-x-auto rounded-md border border-outline bg-surface">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-outline font-label text-label-sm text-mute uppercase">
+                <th class="py-gutter-sm px-gutter-sm sm:px-gutter-md">Teks</th>
+                <th class="py-gutter-sm px-gutter-sm sm:px-gutter-md">Audio</th>
+                <th class="py-gutter-sm px-gutter-sm sm:px-gutter-md">Pilihan</th>
+                <th class="py-gutter-sm px-gutter-sm sm:px-gutter-md">Status</th>
+              </tr>
+            </thead>
+            <tbody id="hear-feedback-rows" class="divide-y divide-outline font-body text-body-md">
+              <tr>
+                <td class="py-gutter-sm px-gutter-sm sm:px-gutter-md font-medium text-ink">abandon</td>
+                <td class="py-gutter-sm px-gutter-sm sm:px-gutter-md text-ink">abundant</td>
+                <td class="py-gutter-sm px-gutter-sm sm:px-gutter-md text-ink">Ditandai</td>
+                <td class="py-gutter-sm px-gutter-sm sm:px-gutter-md"><span class="inline-flex whitespace-nowrap px-2 py-0.5 rounded-full bg-success text-on-success font-label text-label-sm">Benar (+1)</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="font-body text-body-md text-mute">
+          Perbandingan bunyi: <strong class="text-ink">abundant</strong> /əˈbʌndənt/ vs <strong class="text-ink">abandon</strong> /əˈbændən/.
+        </p>
+      </section>
+
+      <!-- Hear History (US-3.4) -->
+      <section aria-label="Riwayat soal Hear" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-title-md text-ink">Riwayat Soal Hear</h2>
+          <span class="font-label text-label-sm text-mute tabular-nums">8 / 20 selesai</span>
+        </div>
+        <div class="rounded-lg bg-paper border border-outline divide-y divide-outline">
+          <div class="flex items-center justify-between px-gutter-lg py-gutter-md">
+            <div>
+              <div class="font-label text-label-lg text-ink">Soal #01 — Abundant vs Abandon</div>
+              <div class="font-label text-label-sm text-mute">Hari ini · 08:30 WIB</div>
+            </div>
+            <span class="font-label text-label-lg text-success tabular-nums">Skor 1</span>
+          </div>
+          <div class="flex items-center justify-between px-gutter-lg py-gutter-md">
+            <div>
+              <div class="font-label text-label-lg text-ink">Soal #07 — Ship or Sheep</div>
+              <div class="font-label text-label-sm text-mute">2 hari lalu · 19:10 WIB</div>
+            </div>
+            <span class="font-label text-label-lg text-ink tabular-nums">Skor 2</span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const CHANGED = { 3: { displayed: 'abandon', original: 'abundant' } };
+      let playsLeft = 3;
+
+      const playBtn = document.getElementById('hear-play-btn');
+      const playLabel = document.getElementById('hear-play-label');
+      playBtn.addEventListener('click', () => {
+        if (playsLeft <= 0) return;
+        playsLeft -= 1;
+        if (playsLeft === 0) {
+          playLabel.textContent = 'Batas putar habis (0x)';
+          playBtn.disabled = true;
+        } else {
+          playLabel.textContent = `Putar Audio (${playsLeft}x tersisa)`;
+        }
+      });
+
+      const words = Array.from(document.querySelectorAll('.hear-word'));
+      const counter = document.getElementById('hear-counter');
+      const submitBtn = document.getElementById('hear-submit-btn');
+
+      function updateCounter() {
+        const count = words.filter(w => w.getAttribute('aria-pressed') === 'true').length;
+        counter.textContent = `Anda menandai: ${count} kata`;
+        submitBtn.disabled = count === 0;
+      }
+
+      words.forEach(w => {
+        w.addEventListener('click', () => {
+          const on = w.getAttribute('aria-pressed') === 'true';
+          w.setAttribute('aria-pressed', !on);
+          w.classList.toggle('bg-highlight', !on);
+          w.classList.toggle('text-on-highlight', !on);
+          w.classList.toggle('font-medium', !on);
+          updateCounter();
+        });
+      });
+
+      const scoreBadge = document.getElementById('hear-score-badge');
+      const feedbackRows = document.getElementById('hear-feedback-rows');
+      submitBtn.addEventListener('click', () => {
+        const selected = words.filter(w => w.getAttribute('aria-pressed') === 'true').map(w => Number(w.dataset.idx));
+        let raw = 0;
+        const rows = [];
+
+        Object.keys(CHANGED).forEach(k => {
+          const idx = Number(k);
+          const hit = selected.includes(idx);
+          if (hit) raw += 1;
+          rows.push({
+            disp: CHANGED[idx].displayed,
+            orig: CHANGED[idx].original,
+            picked: hit ? 'Ditandai' : 'Tidak',
+            status: hit ? 'Benar (+1)' : 'Terlewat',
+            cls: hit ? 'bg-success text-on-success' : 'bg-warning text-on-warning'
+          });
+        });
+
+        selected.forEach(idx => {
+          if (!CHANGED[idx]) {
+            raw -= 1;
+            const txt = words[idx].textContent;
+            rows.push({
+              disp: txt,
+              orig: txt,
+              picked: 'Ditandai',
+              status: 'Salah klik (-1)',
+              cls: 'bg-error text-on-error'
+            });
+          }
+        });
+
+        const finalScore = Math.max(raw, 0);
+        scoreBadge.textContent = `Skor: ${finalScore}`;
+        feedbackRows.innerHTML = rows.map(r => `
+          <tr>
+            <td class="py-gutter-sm px-gutter-sm sm:px-gutter-md font-medium text-ink">${r.disp}</td>
+            <td class="py-gutter-sm px-gutter-sm sm:px-gutter-md text-ink">${r.orig}</td>
+            <td class="py-gutter-sm px-gutter-sm sm:px-gutter-md text-ink">${r.picked}</td>
+            <td class="py-gutter-sm px-gutter-sm sm:px-gutter-md"><span class="inline-flex whitespace-nowrap px-2 py-0.5 rounded-full ${r.cls} font-label text-label-sm">${r.status}</span></td>
+          </tr>
+        `).join('');
+      });
+    })();
+  </script>
+
+
+</body></html>

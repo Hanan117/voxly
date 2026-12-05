@@ -1,0 +1,425 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Voxly — Vocab</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="b5b47ad5648e6007===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'paper': '#f4f1ea',
+        'on-paper': '#141414',
+        'ink': '#141414',
+        'on-ink': '#f4f1ea',
+        'surface': '#fbfaf6',
+        'on-surface': '#141414',
+        'surface-muted': '#ece8df',
+        'on-surface-muted': '#57534d',
+        'mute': '#615d56',
+        'on-mute': '#fbfaf6',
+        'outline': '#d6d1c7',
+        'highlight': '#ffe066',
+        'on-highlight': '#141414',
+        'primary': '#141414',
+        'on-primary': '#f4f1ea',
+        'success': '#137a55',
+        'on-success': '#ffffff',
+        'error': '#c92a2a',
+        'on-error': '#ffffff',
+        'warning': '#b45309',
+        'on-warning': '#ffffff',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter Tight"', 'sans-serif'],
+        'headline': ['"Inter Tight"', 'sans-serif'],
+        'title': ['"Inter Tight"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['72px', { lineHeight: '74px', letterSpacing: '-3.2px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '34px', letterSpacing: '-1.4px', fontWeight: '500' }],
+        'headline-lg': ['48px', { lineHeight: '52px', letterSpacing: '-1.6px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.8px', fontWeight: '600' }],
+        'title-lg': ['25px', { lineHeight: '22px', letterSpacing: '-1px', fontWeight: '700' }],
+        'title-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'spring-pop': '420ms',
+        'ease-out-expo': '500ms',
+        'state-change': '180ms',
+      },
+      transitionDelay: {
+        'spring-pop': '0ms',
+        'ease-out-expo': '0ms',
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'spring-pop': 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+        'ease-out-expo': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-ink font-body min-h-[1024px] w-full antialiased selection:bg-highlight selection:text-on-highlight" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <div class="min-h-[1024px] w-full flex flex-col md:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Mobile Top Bar -->
+    <header class="md:hidden flex items-center justify-between px-gutter-md py-gutter-sm bg-paper border-b border-outline">
+      <a href="library.html" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-ink">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+        <span>Library</span>
+      </a>
+      <span class="font-title text-title-md text-ink">Vocab</span>
+      <span class="font-label text-label-sm text-mute tabular-nums">12 due</span>
+    </header>
+
+    <!-- Left Sidebar (matches Library Fresh shell) -->
+    <aside class="hidden md:flex md:w-60 md:shrink-0 md:min-h-[1024px] flex-col justify-between bg-paper border-r border-outline p-gutter-lg" data-stitch-vh="md:min-h-[1024px]===md:min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <a href="index.html" class="flex flex-col gap-gutter-xs">
+          <span class="font-title text-title-lg text-ink">Voxly</span>
+          <span class="font-label text-label-sm text-mute">Hear it. Say it. Own it.</span>
+        </a>
+
+        <nav aria-label="Navigasi Library" class="flex flex-col gap-gutter-xs">
+          <a href="library.html" class="inline-flex items-center gap-gutter-sm w-full px-gutter-md h-11 rounded-full text-ink hover:bg-surface-muted font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">local_library</span>
+            <span data-design-text-token="label-lg">Library</span>
+          </a>
+          <a href="#vocab" aria-current="page" class="inline-flex items-center justify-between w-full px-gutter-md h-11 rounded-full bg-primary text-on-primary font-label text-label-lg">
+            <span class="inline-flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu_book</span>
+              <span data-design-text-token="label-lg">Vocab</span>
+            </span>
+            <span class="font-label text-label-sm opacity-80 tabular-nums">200</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-gutter-lg border-t border-outline flex items-center justify-between text-mute">
+        <a href="index.html" class="font-label text-label-sm hover:text-ink transition-colors">Ruang Latihan</a>
+        <a href="login.html" class="font-label text-label-sm hover:text-ink transition-colors">Masuk</a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-w-0 p-gutter-md sm:p-gutter-xl max-w-5xl mx-auto w-full flex flex-col gap-gutter-xl">
+
+      <!-- Page Header -->
+      <header class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md pb-gutter-lg border-b border-outline">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-mute uppercase">Pilar 1 · Kosakata (200 Kata)</span>
+          <h1 class="font-headline text-headline-lg-mobile sm:text-headline-lg text-ink" data-design-text-token="headline-lg">Vocab</h1>
+          <p class="font-body text-body-md text-mute" data-design-text-token="body-md">
+            100 kata pemula dan 100 kata menengah dengan 4 mode latihan berjenjang dan spaced repetition.
+          </p>
+        </div>
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <span class="inline-flex items-center h-9 px-gutter-md rounded-full bg-paper border border-outline font-label text-label-sm text-ink tabular-nums">12 kata due hari ini</span>
+          <span class="inline-flex items-center h-9 px-gutter-md rounded-full bg-paper border border-outline font-label text-label-sm text-mute tabular-nums">4 kata sulit</span>
+        </div>
+      </header>
+
+      <!-- Level Split (US-1.1 & US-1.6) -->
+      <section aria-label="Pilih level kosakata" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md items-stretch">
+        <!-- Pemula -->
+        <article class="flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-lg bg-primary text-on-primary">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm uppercase opacity-80">CEFR A1–A2</span>
+              <span class="font-label text-label-sm tabular-nums opacity-90">7 due hari ini</span>
+            </div>
+            <h2 class="font-headline text-title-md">Pemula · 45 / 100 dikuasai</h2>
+            <div class="w-full h-1.5 rounded-full bg-surface/20 overflow-hidden mt-gutter-xs">
+              <div class="h-full w-[45%] bg-surface rounded-full"></div>
+            </div>
+          </div>
+          <button type="button" data-level="beginner" class="start-level-btn w-full h-10 rounded-full bg-surface text-ink font-label text-label-lg hover:bg-surface-muted transition-colors">
+            Mulai Sesi Pemula (10 kata)
+          </button>
+        </article>
+
+        <!-- Menengah -->
+        <article class="flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-lg bg-paper border border-outline text-ink">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-mute uppercase">CEFR B1–B2</span>
+              <span class="font-label text-label-sm text-ink tabular-nums">5 due hari ini</span>
+            </div>
+            <h2 class="font-headline text-title-md">Menengah · 18 / 100 dikuasai</h2>
+            <div class="w-full h-1.5 rounded-full bg-outline/50 overflow-hidden mt-gutter-xs">
+              <div class="h-full w-[18%] bg-primary rounded-full"></div>
+            </div>
+          </div>
+          <button type="button" data-level="intermediate" class="start-level-btn w-full h-10 rounded-full bg-primary text-on-primary font-label text-label-lg transition-transform duration-spring-pop ease-spring-pop hover:scale-[1.01]">
+            Mulai Sesi Menengah (10 kata)
+          </button>
+        </article>
+      </section>
+
+      <!-- Active Session Card (4 Modes from PRD §6.1) -->
+      <section aria-label="Sesi latihan Vocab" class="bg-paper border border-outline rounded-lg p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-lg">
+
+        <!-- Session Top Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-md border-b border-outline">
+          <div class="flex items-center gap-gutter-sm">
+            <span id="session-counter" class="font-label text-label-lg text-ink tabular-nums">Kata #3 dari 10</span>
+            <span id="session-badge" class="px-gutter-sm py-0.5 rounded-full bg-surface border border-outline font-label text-label-sm text-mute">CEFR B1 · adjective</span>
+          </div>
+
+          <!-- 4 Mode Switcher -->
+          <div class="flex flex-wrap items-center gap-gutter-xs" role="tablist" aria-label="Mode latihan">
+            <button type="button" role="tab" aria-selected="true" data-mode="flashcard" class="mode-tab h-8 px-gutter-md rounded-full bg-primary text-on-primary font-label text-label-sm transition-colors">1. Flashcard</button>
+            <button type="button" role="tab" aria-selected="false" data-mode="mc" class="mode-tab h-8 px-gutter-md rounded-full bg-surface border border-outline text-ink font-label text-label-sm hover:bg-surface-muted transition-colors">2. Pilihan Ganda</button>
+            <button type="button" role="tab" aria-selected="false" data-mode="cloze" class="mode-tab h-8 px-gutter-md rounded-full bg-surface border border-outline text-ink font-label text-label-sm hover:bg-surface-muted transition-colors">3. Rumpang</button>
+            <button type="button" role="tab" aria-selected="false" data-mode="type" class="mode-tab h-8 px-gutter-md rounded-full bg-surface border border-outline text-ink font-label text-label-sm hover:bg-surface-muted transition-colors">4. Ketik Kata</button>
+          </div>
+        </div>
+
+        <!-- MODE 1: FLASHCARD (US-1.2) -->
+        <div id="mode-flashcard" class="mode-panel flex flex-col gap-gutter-lg">
+          <div class="py-gutter-md text-center flex flex-col items-center gap-gutter-sm">
+            <h2 id="fc-word" class="font-display text-headline-lg text-ink">abundant</h2>
+            <p id="fc-phonetic" class="font-body text-body-md text-mute">/əˈbʌndənt/</p>
+            <button type="button" id="fc-audio-btn" class="mt-gutter-xs inline-flex items-center gap-gutter-xs h-9 px-gutter-md rounded-full bg-surface border border-outline font-label text-label-sm text-ink hover:bg-surface-muted transition-colors">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">volume_up</span>
+              <span>Putar Audio</span>
+            </button>
+          </div>
+
+          <div id="fc-details" class="hidden p-gutter-lg rounded-md bg-surface border border-outline flex flex-col gap-gutter-sm">
+            <div class="flex flex-wrap items-baseline justify-between gap-gutter-sm">
+              <span id="fc-def-id" class="font-label text-label-lg text-ink">berlimpah, sangat banyak</span>
+              <span id="fc-syn" class="font-label text-label-sm text-mute">Sinonim: plentiful, ample · Antonim: scarce</span>
+            </div>
+            <p id="fc-def-en" class="font-body text-body-md text-mute">existing in large quantities; more than enough</p>
+            <ul id="fc-examples" class="list-disc pl-5 font-body text-body-md text-ink flex flex-col gap-gutter-xs">
+              <li>The region has abundant natural resources.</li>
+              <li>Water was abundant during the rainy season.</li>
+            </ul>
+          </div>
+
+          <div class="flex justify-center">
+            <button type="button" id="fc-flip-btn" class="h-10 px-gutter-lg rounded-full bg-surface border border-outline font-label text-label-lg text-ink hover:bg-surface-muted transition-colors">
+              Balik Kartu
+            </button>
+          </div>
+        </div>
+
+        <!-- MODE 2: PILIHAN GANDA (US-1.3) -->
+        <div id="mode-mc" class="mode-panel hidden flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-mute uppercase">Pilih definisi yang paling tepat</span>
+            <h2 class="font-headline text-title-lg text-ink">abundant</h2>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+            <button type="button" data-correct="true" class="mc-opt p-gutter-md rounded-md bg-surface border border-outline text-left font-body text-body-md text-ink hover:border-ink transition-colors">
+              berlimpah, sangat banyak (more than enough)
+            </button>
+            <button type="button" data-correct="false" class="mc-opt p-gutter-md rounded-md bg-surface border border-outline text-left font-body text-body-md text-ink hover:border-ink transition-colors">
+              langka atau sangat terbatas jumlahnya
+            </button>
+            <button type="button" data-correct="false" class="mc-opt p-gutter-md rounded-md bg-surface border border-outline text-left font-body text-body-md text-ink hover:border-ink transition-colors">
+              enggan atau ragu untuk bertindak
+            </button>
+            <button type="button" data-correct="false" class="mc-opt p-gutter-md rounded-md bg-surface border border-outline text-left font-body text-body-md text-ink hover:border-ink transition-colors">
+              sementara dan cepat berlalu
+            </button>
+          </div>
+          <p id="mc-feedback" class="font-label text-label-sm text-mute min-h-[20px]"></p>
+        </div>
+
+        <!-- MODE 3: KALIMAT RUMPANG (US-1.4) -->
+        <div id="mode-cloze" class="mode-panel hidden flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-mute uppercase">Lengkapi kalimat berikut</span>
+            <p class="font-body text-body-lg text-ink p-gutter-md rounded-md bg-surface border border-outline">
+              &#34;The region has <span class="font-semibold underline underline-offset-4 px-gutter-xs">_______</span> natural resources.&#34;
+            </p>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm">
+            <button type="button" data-correct="false" class="cloze-opt h-11 px-gutter-md rounded-full bg-surface border border-outline font-label text-label-lg text-ink hover:border-ink transition-colors">scarce</button>
+            <button type="button" data-correct="true" class="cloze-opt h-11 px-gutter-md rounded-full bg-surface border border-outline font-label text-label-lg text-ink hover:border-ink transition-colors">abundant</button>
+            <button type="button" data-correct="false" class="cloze-opt h-11 px-gutter-md rounded-full bg-surface border border-outline font-label text-label-lg text-ink hover:border-ink transition-colors">reluctant</button>
+            <button type="button" data-correct="false" class="cloze-opt h-11 px-gutter-md rounded-full bg-surface border border-outline font-label text-label-lg text-ink hover:border-ink transition-colors">fragile</button>
+          </div>
+          <p id="cloze-feedback" class="font-label text-label-sm text-mute min-h-[20px]"></p>
+        </div>
+
+        <!-- MODE 4: KETIK KATA (US-1.5) -->
+        <div id="mode-type" class="mode-panel hidden flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-mute uppercase">Ketik kata bahasa Inggris yang sesuai</span>
+            <p class="font-body text-body-lg text-ink">berlimpah, sangat banyak — <span class="text-mute">existing in large quantities</span></p>
+          </div>
+          <form id="type-form" class="flex flex-col sm:flex-row gap-gutter-sm" onsubmit="return false;">
+            <input id="type-input" type="text" autocomplete="off" placeholder="Ketik jawaban Anda..." class="flex-1 h-11 px-gutter-md rounded-full bg-surface border border-outline font-body text-body-md text-ink placeholder:text-mute focus:border-ink focus:ring-0 focus:outline-none">
+            <button type="submit" id="type-check-btn" class="h-11 px-gutter-lg rounded-full bg-primary text-on-primary font-label text-label-lg">
+              Periksa
+            </button>
+          </form>
+          <p id="type-feedback" class="font-label text-label-sm text-mute min-h-[20px]">Toleransi salah ketik ≤ 1 huruf berlaku untuk kata ≥ 5 huruf.</p>
+        </div>
+
+        <!-- Bottom Action Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-md border-t border-outline">
+          <button type="button" id="mark-hard-btn" class="inline-flex items-center gap-gutter-xs h-10 px-gutter-md rounded-full bg-surface border border-outline font-label text-label-lg text-mute hover:text-ink transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">flag</span>
+            <span>Tandai Sulit</span>
+          </button>
+
+          <button type="button" id="next-word-btn" class="inline-flex items-center gap-gutter-xs h-11 px-gutter-lg rounded-full bg-primary text-on-primary font-label text-label-lg transition-transform duration-spring-pop ease-spring-pop hover:scale-[1.02]">
+            <span>Lanjut</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const modeTabs = Array.from(document.querySelectorAll('.mode-tab'));
+      const modePanels = Array.from(document.querySelectorAll('.mode-panel'));
+
+      modeTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          const target = tab.dataset.mode;
+          modeTabs.forEach(t => {
+            const on = t.dataset.mode === target;
+            t.setAttribute('aria-selected', on);
+            t.classList.toggle('bg-primary', on);
+            t.classList.toggle('text-on-primary', on);
+            t.classList.toggle('bg-surface', !on);
+            t.classList.toggle('border', !on);
+            t.classList.toggle('border-outline', !on);
+            t.classList.toggle('text-ink', !on);
+          });
+          modePanels.forEach(p => p.classList.toggle('hidden', p.id !== 'mode-' + target));
+        });
+      });
+
+      // Flashcard flip
+      const fcFlip = document.getElementById('fc-flip-btn');
+      const fcDetails = document.getElementById('fc-details');
+      fcFlip.addEventListener('click', () => {
+        const hidden = fcDetails.classList.toggle('hidden');
+        fcFlip.textContent = hidden ? 'Balik Kartu' : 'Sembunyikan Arti';
+      });
+
+      // Multiple Choice feedback
+      const mcFeedback = document.getElementById('mc-feedback');
+      document.querySelectorAll('.mc-opt').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const ok = btn.dataset.correct === 'true';
+          document.querySelectorAll('.mc-opt').forEach(b => {
+            b.classList.remove('bg-success', 'text-on-success', 'border-success', 'bg-error', 'text-on-error', 'border-error');
+          });
+          btn.classList.add(ok ? 'bg-success' : 'bg-error', ok ? 'text-on-success' : 'text-on-error', ok ? 'border-success' : 'border-error');
+          mcFeedback.textContent = ok ? 'Benar! Interval review naik ke 3 hari.' : 'Belum tepat. Coba periksa arti kata abundant.';
+        });
+      });
+
+      // Cloze feedback
+      const clozeFeedback = document.getElementById('cloze-feedback');
+      document.querySelectorAll('.cloze-opt').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const ok = btn.dataset.correct === 'true';
+          document.querySelectorAll('.cloze-opt').forEach(b => {
+            b.classList.remove('bg-success', 'text-on-success', 'border-success', 'bg-error', 'text-on-error', 'border-error');
+          });
+          btn.classList.add(ok ? 'bg-success' : 'bg-error', ok ? 'text-on-success' : 'text-on-error', ok ? 'border-success' : 'border-error');
+          clozeFeedback.textContent = ok ? 'Tepat sekali!' : 'Kurang cocok dengan konteks kalimat.';
+        });
+      });
+
+      // Typing check (Levenshtein <= 1 for >= 5 chars)
+      function lev(a, b) {
+        const m = a.length, n = b.length;
+        const dp = Array.from({ length: m + 1 }, (_, i) => [i]);
+        for (let j = 1; j <= n; j++) dp[0][j] = j;
+        for (let i = 1; i <= m; i++) {
+          for (let j = 1; j <= n; j++) {
+            dp[i][j] = a[i - 1] === b[j - 1]
+              ? dp[i - 1][j - 1]
+              : 1 + Math.min(dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1]);
+          }
+        }
+        return dp[m][n];
+      }
+
+      const typeInput = document.getElementById('type-input');
+      const typeFeedback = document.getElementById('type-feedback');
+      document.getElementById('type-form').addEventListener('submit', () => {
+        const val = typeInput.value.trim().toLowerCase();
+        if (!val) return;
+        const d = lev(val, 'abundant');
+        if (d === 0) {
+          typeFeedback.textContent = 'Sempurna! Ejaan 100% tepat.';
+        } else if (d <= 1) {
+          typeFeedback.textContent = 'Diterima (toleransi 1 huruf). Ejaan baku: abundant.';
+        } else {
+          typeFeedback.textContent = 'Belum tepat. Ejaan yang benar: abundant.';
+        }
+      });
+
+      // Mark hard toggle
+      const hardBtn = document.getElementById('mark-hard-btn');
+      hardBtn.addEventListener('click', () => {
+        const active = hardBtn.classList.toggle('text-ink');
+        hardBtn.classList.toggle('border-ink', active);
+        hardBtn.querySelector('span:last-child').textContent = active ? 'Ditandai Sulit' : 'Tandai Sulit';
+      });
+    })();
+  </script>
+
+
+</body></html>
