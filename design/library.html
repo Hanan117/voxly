@@ -470,7 +470,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
   ">
     :root {
-      --u: min(calc((100vw - 240px) / 838), calc(1024px / 527));
+      --u: min(calc((100vw - 240px) / 838), calc(100dvh / 527), 1.5px);
       --brand: #141414;
       --lead: #2B2B2B;
     }
@@ -510,7 +510,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
 
     .stage-wrap {
-      min-height: 1024px;
+      min-height: 100dvh;
       width: 100%;
       display: flex;
       flex-direction: column;
@@ -578,6 +578,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       gap: calc(9 * var(--u));
       justify-content: center;
     }
+    @media (min-width: 901px) {
+      .cards-grid {
+        --u: min(calc((100vw - 240px) / 838), calc(100dvh / 527), 1.38px);
+      }
+    }
+
 
     @media (max-width: 900px) {
       .cards-grid {

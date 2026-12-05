@@ -26,7 +26,28 @@ export async function middleware(request: NextRequest) {
     },
   );
 
-  await supabase.auth.getUser();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  const { pathname } = request.nextUrl;
+
+  // Library hanya untuk yang sudah masuk.
+  if (!user && pathname.startsWith("/library")) {
+    const url = request.nextUrl.clone();
+    url.pathname = "/login";
+    url.search = "";
+    return NextResponse.redirect(url);
+  }
+
+  // Yang sudah masuk tidak perlu melihat halaman auth lagi.
+  if (user && (pathname === "/login" || pathname === "/register")) {
+    const url = request.nextUrl.clone();
+    url.pathname = "/library";
+    url.search = "";
+    return NextResponse.redirect(url);
+  }
+
   return response;
 }
 
