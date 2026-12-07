@@ -31,8 +31,8 @@ const PILLARS: Pillar[] = [
       { value: "+200", label: "kata A1–B2 terkurasi" },
       { value: "4 Mode", label: "spaced repetition" },
     ],
-    image: "/images/pillar_vocab_fresh.svg",
-    alt: "Meja putih minimalis dengan buku catatan kosakata, kartu belajar, dan daun hijau segar",
+    image: "/images/pillar_vocab_3d.jpg",
+    alt: "Ilustrasi 3D buku kosakata hijau terbuka dengan kartu kata Achieve, Confident, dan Progress melayang di latar hijau gelap",
     href: "/vocab",
     modal: {
       tag: "Pilar 1 · Kosakata",
@@ -57,8 +57,8 @@ const PILLARS: Pillar[] = [
       { value: "3 Skor", label: "fluency, pronun, overall" },
       { value: "<5 dtk", label: "penilaian otomatis AI" },
     ],
-    image: "/images/pillar_say_fresh.svg",
-    alt: "Mikrofon studio di samping laptop dan daun hijau segar di meja putih",
+    image: "/images/pillar_say_3d.jpg",
+    alt: "Ilustrasi 3D mikrofon studio hitam di atas podium krem dengan gelombang suara hijau sage dan balon kata Speak with confidence!",
     href: "/say",
     modal: {
       tag: "Pilar 2 · Speaking",
@@ -81,8 +81,8 @@ const PILLARS: Pillar[] = [
       { value: "20 Soal", label: "minimal pairs & audio" },
       { value: "+1 / -1", label: "umpan balik per kata" },
     ],
-    image: "/images/pillar_hear_fresh.svg",
-    alt: "Headphone hitam di samping buku terbuka dan gelas berisi daun hijau segar",
+    image: "/images/pillar_hear_3d.jpg",
+    alt: "Ilustrasi 3D headphone hitam di atas podium dengan gelombang suara hijau sage, cincin emas, dan chip kata ship dan sheep di latar hijau gelap",
     href: "/hear",
     modal: {
       tag: "Pilar 3 · Listening",
