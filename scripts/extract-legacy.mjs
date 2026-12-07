@@ -5,14 +5,13 @@ import path from "node:path";
 
 const root = process.cwd();
 const srcDir = path.join(root, "design");
-const pages = ["index", "login", "register", "library", "vocab", "say", "hear"];
+const pages = ["index", "login", "register", "library", "say", "hear"];
 
 const routes = {
   "index.html": "/",
   "login.html": "/login",
   "register.html": "/register",
   "library.html": "/library",
-  "vocab.html": "/vocab",
   "say.html": "/say",
   "hear.html": "/hear",
 };

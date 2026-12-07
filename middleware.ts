@@ -32,8 +32,8 @@ export async function middleware(request: NextRequest) {
 
   const { pathname } = request.nextUrl;
 
-  // Library hanya untuk yang sudah masuk.
-  if (!user && pathname.startsWith("/library")) {
+  // Library & Vocab hanya untuk yang sudah masuk.
+  if (!user && (pathname.startsWith("/library") || pathname.startsWith("/vocab"))) {
     const url = request.nextUrl.clone();
     url.pathname = "/login";
     url.search = "";

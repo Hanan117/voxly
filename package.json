@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "seed:vocab": "node scripts/seed-vocab.mjs",
+    "test:vocab": "node scripts/test-vocab.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

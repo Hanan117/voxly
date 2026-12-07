@@ -24,8 +24,9 @@ supabase/migrations/ Skema database + RLS
 superpower/PRD/      Dokumen produk
 ```
 
-Halaman desain (`/`, `/login`, `/register`, `/library`, `/vocab`, `/say`, `/hear`)
+Halaman desain (`/`, `/login`, `/register`, `/library`, `/say`, `/hear`)
 di-render dari prototipe di `design/` lewat `components/LegacyPage.tsx`.
+`/vocab` sudah berupa halaman React native dengan API + database.
 Kalau mockup diubah, jalankan:
 
 ```bash
@@ -53,6 +54,28 @@ Buka `http://localhost:3000`.
 
 ## Database
 
-Jalankan `supabase/migrations/0001_init.sql` di SQL Editor Supabase.
+Jalankan berurutan di SQL Editor Supabase:
+
+1. `supabase/migrations/0001_init.sql`
+2. `supabase/migrations/0002_vocab.sql` (grant service role + kolom `is_difficult`)
+
+Lalu isi 200 kata:
+
+```bash
+npm run seed:vocab          # validasi + upsert 200 kata
+npm run test:vocab          # tes SRS + aturan ketik
+```
+
 Skema mengikuti PRD §8: konten tanpa policy SELECT (hanya lewat API),
 progres pengguna dilindungi RLS per `user_id`.
+
+## Vocab
+
+- `/vocab` — jumlah kata due per level, progres dikuasai, streak.
+- `/vocab/session` — 4 kata, tiap kata melewati 4 mode dalam satu sesi:
+  flashcard → pilihan ganda → rumpang → ketik. Salah = kata berhenti untuk sesi itu.
+- `POST /api/vocab/:id/answer` — server menilai jawaban dan memperbarui SRS.
+- `POST /api/vocab/session/complete` — memanggil `touch_session` (streak).
+- `POST /api/vocab/reset` — hapus progres + riwayat Vocab milik user (dengan konfirmasi di UI); streak tetap.
+
+Audio memakai `audio_url` bila ada; jika kosong, fallback ke Web Speech API.
