@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "next lint",
     "seed:vocab": "node scripts/seed-vocab.mjs",
-    "test:vocab": "node scripts/test-vocab.mjs"
+    "test:vocab": "node scripts/test-vocab.mjs",
+    "test:say": "node scripts/test-say.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

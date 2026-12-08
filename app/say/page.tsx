@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
-import LegacyPage from "@/components/LegacyPage";
-import { bodyClass, html, title } from "@/lib/legacy/say";
-import "@/app/styles/say.css";
+import SayWorkspace from "@/components/say/SayWorkspace";
 
-export const metadata: Metadata = { title };
+export const metadata: Metadata = { title: "Voxly — Say" };
 
 export default function SayPage() {
-  return <LegacyPage html={html} bodyClass={bodyClass} script="/legacy/say.js" />;
+  return <SayWorkspace />;
 }

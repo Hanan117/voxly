@@ -21,7 +21,7 @@ const MODE_LABEL: Record<VocabMode, string> = {
   type: "Ketik kata",
 };
 
-const LEVEL_LABEL = { beginner: "Pemula", intermediate: "Menengah" } as const;
+const LEVEL_LABEL = { beginner: "Pemula", intermediate: "Menengah", mistakes: "Kata sulit" } as const;
 
 export default function VocabSession({
   questions,
@@ -123,13 +123,13 @@ export default function VocabSession({
         </div>
         <div className="flex flex-wrap justify-center gap-gutter-sm">
           <Link
-            href="/vocab"
+            href={level === "mistakes" ? "/vocab/kesalahan" : "/vocab"}
             className="inline-flex h-11 items-center rounded-full bg-primary px-gutter-lg font-label text-label-lg text-on-primary"
           >
-            Kembali ke Vocab
+            {level === "mistakes" ? "Kembali ke Kesalahan" : "Kembali ke Vocab"}
           </Link>
           <Link
-            href={`/vocab/session?level=${level}`}
+            href={level === "mistakes" ? "/vocab/session?focus=mistakes" : `/vocab/session?level=${level}`}
             className="inline-flex h-11 items-center rounded-full border border-outline px-gutter-lg font-label text-label-lg text-ink"
           >
             Sesi lagi

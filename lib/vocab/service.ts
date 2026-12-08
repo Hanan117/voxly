@@ -1,9 +1,11 @@
 import { createAdminClient } from "@/lib/supabase/admin";
+import { latestWrongByItem } from "./mistakes.mjs";
 import { isTypedAnswerCorrect, normalize } from "./scoring.mjs";
 import { buildLadderOrder, MODE_LADDER } from "./session.mjs";
 import { modeForProgress, nextReview, todayJakarta } from "./srs.mjs";
 import type {
   LevelSummary,
+  VocabMistake,
   VocabMode,
   VocabProgress,
   VocabQuestion,
@@ -118,16 +120,83 @@ export async function getSummary(userId: string): Promise<VocabSummary> {
   };
 }
 
+type MistakeAttempt = {
+  item_id: string;
+  score: { mode?: VocabMode; answer?: string; expected?: string; correct?: boolean } | null;
+  created_at: string;
+};
+
+export async function getMistakes(userId: string): Promise<VocabMistake[]> {
+  const client = db();
+
+  const { data: progress, error } = await client
+    .from("user_progress")
+    .select("item_id")
+    .eq("user_id", userId)
+    .eq("item_type", "vocab")
+    .eq("is_difficult", true);
+  if (error) throw new Error(error.message);
+
+  const ids = ((progress ?? []) as { item_id: string }[]).map((row) => row.item_id);
+  if (!ids.length) return [];
+
+  const [{ data: words }, { data: attempts }] = await Promise.all([
+    client.from("vocab").select("id, word, level, definition_id").in("id", ids),
+    client
+      .from("attempts")
+      .select("item_id, score, created_at")
+      .eq("user_id", userId)
+      .eq("item_type", "vocab")
+      .in("item_id", ids)
+      .order("created_at", { ascending: false }),
+  ]);
+
+  const wordsById = new Map(
+    ((words ?? []) as Pick<VocabWord, "id" | "word" | "level" | "definition_id">[]).map(
+      (word) => [word.id, word],
+    ),
+  );
+  const latest = latestWrongByItem((attempts ?? []) as MistakeAttempt[]) as Map<
+    string,
+    MistakeAttempt
+  >;
+
+  return ids
+    .map((id) => {
+      const word = wordsById.get(id);
+      if (!word) return null;
+      const attempt = latest.get(id);
+      return {
+        id,
+        word: word.word,
+        level: word.level,
+        definition_id: word.definition_id,
+        mode: attempt?.score?.mode ?? null,
+        answer: attempt?.score?.answer ?? null,
+        correctAnswer: attempt?.score?.expected ?? null,
+        at: attempt?.created_at ?? null,
+      };
+    })
+    .filter((item): item is VocabMistake => item !== null)
+    .sort((a, b) => (b.at ?? "").localeCompare(a.at ?? ""));
+}
+
 export async function getSessionQuestions(
   userId: string,
-  level: (typeof LEVELS)[number],
-  wordLimit = 4,
+  options: {
+    level?: VocabWord["level"];
+    /** Sesi khusus kata yang pernah salah / ditandai sulit, lintas level. */
+    onlyDifficult?: boolean;
+    wordLimit?: number;
+  } = {},
 ): Promise<VocabQuestion[]> {
+  const { level, onlyDifficult = false, wordLimit = 4 } = options;
   const client = db();
   const today = todayJakarta();
 
+  const wordsQuery = client.from("vocab").select("*").order("word");
   const [{ data: words }, { data: progress }] = await Promise.all([
-    client.from("vocab").select("*").eq("level", level).order("word"),
+    level ? wordsQuery.eq("level", level) : wordsQuery,
     client
       .from("user_progress")
       .select("item_id, status, consecutive_correct, next_review_at, is_difficult")
@@ -154,7 +223,15 @@ export async function getSessionQuestions(
   // Kata sulit yang belum due tetap diprioritaskan agar cepat diperbaiki.
   const difficultDue = due.filter((word) => byId.get(word.id)?.is_difficult);
 
-  const ordered = [...difficultDue, ...due.filter((word) => !difficultDue.includes(word)), ...fresh];
+  const ordered = onlyDifficult
+    ? pool
+        .filter((word) => byId.get(word.id)?.is_difficult)
+        .sort((a, b) =>
+          (byId.get(a.id)?.next_review_at ?? "").localeCompare(
+            byId.get(b.id)?.next_review_at ?? "",
+          ),
+        )
+    : [...difficultDue, ...due.filter((word) => !difficultDue.includes(word)), ...fresh];
   const chosen = ordered.slice(0, wordLimit);
 
   const stages = chosen.map((word) =>

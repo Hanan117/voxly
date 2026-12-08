@@ -44,6 +44,19 @@ export type LevelSummary = {
   mastered: number;
 };
 
+export type VocabMistake = {
+  id: string;
+  word: string;
+  level: VocabWord["level"];
+  definition_id: string;
+  mode: VocabMode | null;
+  /** Jawaban user saat terakhir salah (atau "difficult" dari kartu). */
+  answer: string | null;
+  correctAnswer: string | null;
+  /** Waktu percobaan salah terakhir, ISO string. */
+  at: string | null;
+};
+
 export type VocabSummary = {
   levels: LevelSummary[];
   streak: number;

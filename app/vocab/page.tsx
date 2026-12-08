@@ -3,6 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import ResetVocabButton from "@/components/vocab/ResetVocabButton";
+import VocabNav from "@/components/vocab/VocabNav";
 import { getSummary } from "@/lib/vocab/service";
 import type { VocabSummary } from "@/lib/vocab/types";
 
@@ -33,27 +34,8 @@ export default async function VocabPage() {
   return (
     <div className="min-h-[100dvh] w-full bg-paper text-ink">
       <header className="border-b border-outline bg-surface">
-        <div className="mx-auto flex w-full max-w-3xl items-center justify-between px-gutter-md py-gutter-md sm:px-gutter-lg">
-          <Link href="/" className="font-title text-title-md text-ink">
-            Voxly
-          </Link>
-          <nav className="flex items-center gap-gutter-sm" aria-label="Navigasi Vocab">
-            <Link
-              href="/library"
-              className="inline-flex h-9 items-center gap-gutter-xs rounded-full border border-outline px-gutter-md font-label text-label-lg text-ink transition-colors duration-state-change hover:bg-surface-muted"
-            >
-              <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
-                arrow_back
-              </span>
-              Library
-            </Link>
-            <span className="inline-flex h-9 items-center gap-gutter-xs rounded-full bg-primary px-gutter-md font-label text-label-lg text-on-primary">
-              <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
-                menu_book
-              </span>
-              Vocab
-            </span>
-          </nav>
+        <div className="mx-auto w-full max-w-3xl px-gutter-md py-gutter-md sm:px-gutter-lg">
+          <VocabNav active="vocab" mistakes={summary?.difficult ?? 0} />
         </div>
       </header>
 

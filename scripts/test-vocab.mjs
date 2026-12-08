@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { isTypedAnswerCorrect, levenshtein, normalize } from "../lib/vocab/scoring.mjs";
 import { addDays, modeForProgress, nextReview, todayJakarta } from "../lib/vocab/srs.mjs";
 import { buildLadderOrder, dropWordQuestions } from "../lib/vocab/session.mjs";
+import { latestWrongByItem } from "../lib/vocab/mistakes.mjs";
 
 const today = "2026-12-07";
 
@@ -66,5 +67,16 @@ assert.deepEqual(
   dropWordQuestions([{ word: "a" }, { word: "b" }, { word: "a" }], "a"),
   [{ word: "b" }],
 );
+
+const latest = latestWrongByItem([
+  { item_id: "a", score: { correct: false, answer: "x" }, created_at: "2026-12-07T10:00:00Z" },
+  { item_id: "a", score: { correct: true }, created_at: "2026-12-06T10:00:00Z" },
+  { item_id: "b", score: { correct: true }, created_at: "2026-12-07T09:00:00Z" },
+  { item_id: "c", score: { correct: false, answer: "y" }, created_at: "2026-12-05T10:00:00Z" },
+]);
+assert.equal(latest.size, 2);
+assert.equal(latest.get("a").score.answer, "x");
+assert.equal(latest.get("c").score.answer, "y");
+assert.equal(latest.has("b"), false);
 
 console.log("Semua tes Vocab lolos.");
