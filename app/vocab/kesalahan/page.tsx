@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { redirect } from "next/navigation";
 import VocabNav from "@/components/vocab/VocabNav";
-import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/auth/current-user";
 import { getMistakes } from "@/lib/vocab/service";
 import type { VocabMistake, VocabMode } from "@/lib/vocab/types";
 
@@ -38,11 +37,7 @@ function mistakeLine(item: VocabMistake) {
 }
 
 export default async function VocabMistakesPage() {
-  const supabase = createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) redirect("/login");
+  const user = await getCurrentUser();
 
   let mistakes: VocabMistake[] = [];
   let error: string | null = null;

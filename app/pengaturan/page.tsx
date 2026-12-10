@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { redirect } from "next/navigation";
-import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/auth/current-user";
 import AppSidebar, { MobileHeader } from "@/components/shell/AppSidebar";
 import ResetVocabButton from "@/components/vocab/ResetVocabButton";
 import AudioSettings from "@/components/settings/AudioSettings";
@@ -15,15 +14,10 @@ const ROW =
   "flex flex-col gap-gutter-xs sm:flex-row sm:items-center sm:justify-between sm:gap-gutter-md";
 
 export default async function PengaturanPage() {
-  const supabase = createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
 
-  if (!user) redirect("/login");
-
-  const name = String(user.user_metadata?.full_name ?? "").trim() || "Belum diisi";
-  const email = user.email ?? "—";
+  const name = user.name.trim() || "Belum diisi";
+  const email = user.email || "—";
 
   return (
     <div

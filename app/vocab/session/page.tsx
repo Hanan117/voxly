@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { redirect } from "next/navigation";
 import VocabSession from "@/components/vocab/VocabSession";
-import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/auth/current-user";
 import { getSessionQuestions } from "@/lib/vocab/service";
 
 export const metadata: Metadata = { title: "Voxly — Sesi Vocab" };
@@ -11,11 +10,7 @@ export const dynamic = "force-dynamic";
 type Props = { searchParams: { level?: string; focus?: string } };
 
 export default async function VocabSessionPage({ searchParams }: Props) {
-  const supabase = createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) redirect("/login");
+  const user = await getCurrentUser();
 
   const focusMistakes = searchParams.focus === "mistakes";
   const level = searchParams.level === "intermediate" ? "intermediate" : "beginner";

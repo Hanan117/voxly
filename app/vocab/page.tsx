@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { redirect } from "next/navigation";
-import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/auth/current-user";
 import ResetVocabButton from "@/components/vocab/ResetVocabButton";
 import VocabNav from "@/components/vocab/VocabNav";
 import { getSummary } from "@/lib/vocab/service";
@@ -17,11 +16,7 @@ const LEVEL_HINT = {
 } as const;
 
 export default async function VocabPage() {
-  const supabase = createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) redirect("/login");
+  const user = await getCurrentUser();
 
   let summary: VocabSummary | null = null;
   let error: string | null = null;

@@ -52,7 +52,6 @@ export default function LoginForm({ registered, authError }: Props) {
     }
 
     router.replace("/library");
-    router.refresh();
   }
 
   async function handleResend() {
