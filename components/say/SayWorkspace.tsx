@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { alignContent, fluencyWordCount, tokenize, wpmScore } from "@/lib/say/scoring.mjs";
 import { estimateSeconds, SAY_TEXTS, type SayText } from "@/lib/say/texts";
+import { readPrefs, SPEED_RATE, type Speed, type Voice } from "@/lib/settings/prefs";
 
 const FILTERS = ["Semua", "A1", "A2", "B1"] as const;
 type Filter = (typeof FILTERS)[number];
@@ -32,6 +33,8 @@ export default function SayWorkspace() {
   const [liveText, setLiveText] = useState("");
   const [supported, setSupported] = useState(true);
   const [bestScores, setBestScores] = useState<Record<string, number>>({});
+  const [voice, setVoice] = useState<Voice>("en-US");
+  const [speed, setSpeed] = useState<Speed>("normal");
 
   const selected = SAY_TEXTS.find((item) => item.id === textId) ?? SAY_TEXTS[0];
   const selectedRef = useRef(selected);
@@ -91,8 +94,8 @@ export default function SayWorkspace() {
     if (typeof window === "undefined" || !window.speechSynthesis) return;
     window.speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(selected.text);
-    utterance.lang = "en-US";
-    utterance.rate = 0.95;
+    utterance.lang = voice;
+    utterance.rate = SPEED_RATE[speed];
     window.speechSynthesis.speak(utterance);
   }
 
@@ -140,7 +143,7 @@ export default function SayWorkspace() {
       (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
     if (Ctor) {
       const recognition = new Ctor();
-      recognition.lang = "en-US";
+      recognition.lang = voice;
       recognition.continuous = true;
       recognition.interimResults = true;
       recognition.onresult = (event: any) => {
@@ -293,6 +296,9 @@ export default function SayWorkspace() {
     } catch {
       // Data lama rusak/hilang: mulai dari kosong.
     }
+    const prefs = readPrefs();
+    setVoice(prefs.voice);
+    setSpeed(prefs.speed);
   }, []);
 
   useEffect(() => {

@@ -87,12 +87,15 @@ export default function VocabSession({
     if (!isLast) {
       const rest = queue.slice(1);
       // Salah = kata berhenti di sesi ini; mode berikutnya tidak dipaksakan.
-      setQueue(result && !result.correct ? dropWordQuestions(rest, question.word) : rest);
-      setResult(null);
-      setFlipped(false);
-      setAnswer("");
-      setError(null);
-      return;
+      const remaining = result && !result.correct ? dropWordQuestions(rest, question.word) : rest;
+      if (remaining.length > 0) {
+        setQueue(remaining);
+        setResult(null);
+        setFlipped(false);
+        setAnswer("");
+        setError(null);
+        return;
+      }
     }
 
     setSubmitting(true);

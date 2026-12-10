@@ -11,7 +11,7 @@ type Props = {
 
 export default function LoginPage({ searchParams }: Props) {
   return (
-    <div className="min-h-[1024px] w-full flex flex-col justify-between px-gutter-md sm:px-gutter-lg py-gutter-lg antialiased">
+    <div className="min-h-[100dvh] w-full flex flex-col justify-between px-gutter-md sm:px-gutter-lg py-gutter-md sm:py-gutter-lg antialiased">
       {/* Minimal Top Header */}
       <header className="w-full max-w-5xl mx-auto flex items-center justify-between">
         <Link href="/" className="inline-flex items-center gap-gutter-xs font-label text-label-lg text-mute hover:text-ink transition-colors duration-state-change">
@@ -28,8 +28,8 @@ export default function LoginPage({ searchParams }: Props) {
       </header>
 
       {/* Centered Auth Card */}
-      <main className="w-full max-w-md mx-auto my-gutter-xl">
-        <section className="bg-surface border border-outline rounded-lg p-gutter-lg sm:p-gutter-xl shadow-sm">
+      <main className="mx-auto flex w-full max-w-md flex-1 items-center py-gutter-lg">
+        <section className="bg-surface border border-outline rounded-lg p-gutter-md sm:p-gutter-xl shadow-sm">
           <div className="flex flex-col gap-gutter-xs mb-gutter-lg">
             <h1 className="font-headline text-headline-lg-mobile sm:text-headline-lg text-ink text-balance">Masuk ke Voxly</h1>
             <p className="font-body text-body-md text-mute text-pretty">

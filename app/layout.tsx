@@ -22,7 +22,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           rel="stylesheet"
         />
       </head>
-      <body className="min-h-[1024px] w-full bg-paper text-ink font-body selection:bg-highlight selection:text-on-highlight">
+      <body className="min-h-[100dvh] w-full bg-paper text-ink font-body selection:bg-highlight selection:text-on-highlight">
         {children}
       </body>
     </html>

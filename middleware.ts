@@ -32,18 +32,15 @@ export async function middleware(request: NextRequest) {
 
   const { pathname } = request.nextUrl;
 
-  // Library & Vocab hanya untuk yang sudah masuk.
-  if (!user && (pathname.startsWith("/library") || pathname.startsWith("/vocab"))) {
+  // Library & Vocab & Pengaturan hanya untuk yang sudah masuk.
+  if (
+    !user &&
+    (pathname.startsWith("/library") ||
+      pathname.startsWith("/vocab") ||
+      pathname.startsWith("/pengaturan"))
+  ) {
     const url = request.nextUrl.clone();
     url.pathname = "/login";
-    url.search = "";
-    return NextResponse.redirect(url);
-  }
-
-  // Yang sudah masuk tidak perlu melihat halaman auth lagi.
-  if (user && (pathname === "/login" || pathname === "/register")) {
-    const url = request.nextUrl.clone();
-    url.pathname = "/library";
     url.search = "";
     return NextResponse.redirect(url);
   }
