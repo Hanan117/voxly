@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import LoginForm from "@/components/auth/LoginForm";
+import GoogleButton from "@/components/auth/GoogleButton";
 import "@/app/styles/login.css";
 
 export const metadata: Metadata = { title: "Voxly — Masuk" };
@@ -32,9 +33,14 @@ export default function LoginPage({ searchParams }: Props) {
         <section className="bg-surface border border-outline rounded-lg p-gutter-md sm:p-gutter-xl shadow-sm">
           <div className="flex flex-col gap-gutter-xs mb-gutter-lg">
             <h1 className="font-headline text-headline-lg-mobile sm:text-headline-lg text-ink text-balance">Masuk ke Voxly</h1>
-            <p className="font-body text-body-md text-mute text-pretty">
-              Lanjutkan progres kosakata, pelafalan, dan latihan mendengar Anda.
-            </p>
+          </div>
+
+          <GoogleButton />
+
+          <div className="my-gutter-md flex items-center gap-gutter-sm" aria-hidden="true">
+            <span className="h-px flex-1 bg-outline" />
+            <span className="font-label text-label-sm text-mute">atau</span>
+            <span className="h-px flex-1 bg-outline" />
           </div>
 
           <LoginForm registered={searchParams.registered === "1"} authError={searchParams.error === "auth"} />

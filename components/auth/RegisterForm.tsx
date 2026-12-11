@@ -80,7 +80,6 @@ export default function RegisterForm() {
           type="text"
           required
           autoComplete="name"
-          placeholder="Rina Pratiwi"
           className="w-full h-11 px-gutter-md rounded-md bg-paper border border-outline font-body text-body-md text-ink placeholder:text-mute focus:border-ink focus:ring-0 focus:outline-none"
         />
       </div>
@@ -93,7 +92,6 @@ export default function RegisterForm() {
           type="email"
           required
           autoComplete="email"
-          placeholder="rina@contoh.id"
           className="w-full h-11 px-gutter-md rounded-md bg-paper border border-outline font-body text-body-md text-ink placeholder:text-mute focus:border-ink focus:ring-0 focus:outline-none"
         />
       </div>

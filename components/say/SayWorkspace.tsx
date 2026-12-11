@@ -20,7 +20,7 @@ type Score = {
 };
 
 const PILL =
-  "inline-flex h-9 items-center gap-gutter-xs rounded-full px-gutter-md font-label text-label-lg";
+  "inline-flex h-10 md:h-9 items-center gap-gutter-xs rounded-full px-gutter-md font-label text-label-lg";
 
 export default function SayWorkspace() {
   const [filter, setFilter] = useState<Filter>("Semua");

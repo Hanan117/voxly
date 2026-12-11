@@ -22,7 +22,7 @@ export function MobileHeader({ active }: { active: Active }) {
               href={item.href}
               aria-label={item.label}
               aria-current={current ? "page" : undefined}
-              className={`inline-flex h-9 w-9 items-center justify-center rounded-full transition-colors duration-state-change ${
+              className={`inline-flex h-10 w-10 items-center justify-center rounded-full transition-colors duration-state-change ${
                 current
                   ? "bg-primary text-on-primary"
                   : "border border-outline text-ink hover:bg-surface-muted"
@@ -34,6 +34,18 @@ export function MobileHeader({ active }: { active: Active }) {
             </Link>
           );
         })}
+        <form action="/auth/signout" method="post">
+          <button
+            type="submit"
+            aria-label="Keluar"
+            title="Keluar"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-outline text-ink transition-colors duration-state-change hover:border-error hover:text-error"
+          >
+            <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+              logout
+            </span>
+          </button>
+        </form>
       </nav>
     </header>
   );

@@ -6,7 +6,7 @@ const TABS = [
 ] as const;
 
 const PILL =
-  "inline-flex h-9 items-center gap-gutter-xs rounded-full px-gutter-md font-label text-label-lg transition-colors duration-state-change";
+  "inline-flex h-10 md:h-9 items-center gap-gutter-xs rounded-full px-gutter-md font-label text-label-lg transition-colors duration-state-change";
 
 export default function VocabNav({
   active,

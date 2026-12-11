@@ -12,7 +12,7 @@ import {
 } from "@/lib/settings/prefs";
 
 const PILL = (active: boolean) =>
-  `inline-flex h-9 items-center rounded-full px-gutter-md font-label text-label-lg transition-colors duration-state-change ${
+  `inline-flex h-10 md:h-9 items-center rounded-full px-gutter-md font-label text-label-lg transition-colors duration-state-change ${
     active ? "bg-primary text-on-primary" : "border border-outline text-ink hover:bg-surface-muted"
   }`;
 

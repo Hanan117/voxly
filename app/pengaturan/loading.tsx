@@ -13,7 +13,7 @@ export default function Loading() {
         <AppSidebar active="pengaturan" />
 
         <main
-          className="flex-1 min-w-0 px-gutter-md py-gutter-lg sm:px-gutter-lg lg:px-gutter-xl"
+          className="flex-1 min-w-0 px-gutter-md py-gutter-md sm:px-gutter-lg md:py-gutter-lg lg:px-gutter-xl"
           aria-busy="true"
         >
           <span className="sr-only" role="status">

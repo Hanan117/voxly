@@ -43,7 +43,7 @@ export default function ResetVocabButton() {
           setError(null);
           setOpen(true);
         }}
-        className="inline-flex h-9 items-center gap-gutter-xs rounded-full border border-outline px-gutter-md font-label text-label-lg text-mute transition-colors duration-state-change hover:border-error hover:text-error"
+        className="inline-flex h-10 md:h-9 items-center gap-gutter-xs rounded-full border border-outline px-gutter-md font-label text-label-lg text-mute transition-colors duration-state-change hover:border-error hover:text-error"
       >
         <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
           restart_alt

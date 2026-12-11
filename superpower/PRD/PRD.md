@@ -168,7 +168,7 @@
 | US-1.2 | Kenalan via flashcard + audio | Kartu: kata + play audio. "Balik" → definisi ID, EN, 2 kalimat. Tombol "Tandai Sulit" & "Lanjut" |
 | US-1.3 | Pilihan ganda | 1 kata + 4 definisi (1 benar, 3 pengecoh level sama). Feedback instan hijau/merah |
 | US-1.4 | Isi kalimat rumpang | Kalimat dari example_sentences, 1 kata hilang, 4 opsi |
-| US-1.5 | Ketik kata | Definisi + audio, user ketik kata. Toleransi Levenshtein ≤ 1 **hanya untuk kata ≥ 5 huruf**; kata ≤ 4 huruf harus persis |
+| US-1.5 | Ketik kata | Definisi + audio, user ketik kata. Jawaban harus persis sama setelah trim dan huruf kecil (tanpa toleransi typo) |
 | US-1.6 | Lihat progres | Dikuasai per level X/100, kata sulit, status new/learning/reviewing/mastered |
 
 > **Aturan penilaian:** browser mengirim jawaban yang dipilih/diketik; server yang menentukan benar/salah. Client tidak pernah mengirim flag `correct`.
@@ -509,7 +509,7 @@ Semua endpoint butuh session login; tanpa session → `401`.
 
 **`POST /api/vocab/:id/answer`**
 - Client mengirim pilihan/ketikan, bukan benar/salah.
-- Mode `type`: normalisasi huruf kecil + trim; Levenshtein ≤ 1 hanya jika panjang kata ≥ 5.
+- Mode `type`: normalisasi huruf kecil + trim; jawaban harus persis sama (tanpa toleransi typo).
 - Server memperbarui `user_progress` dan memanggil `touch_session`.
 
 **`POST /api/hear/:id/submit`**

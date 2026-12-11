@@ -130,6 +130,9 @@
         max-width: 360px;
         gap: 18px;
       }
+      .res-card {
+        height: 370px;
+      }
     }
 
     .res-card {

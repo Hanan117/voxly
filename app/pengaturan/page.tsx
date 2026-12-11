@@ -8,7 +8,7 @@ import ClearRecordsButton from "@/components/settings/ClearRecordsButton";
 
 export const metadata: Metadata = { title: "Voxly — Pengaturan" };
 
-const CARD = "rounded-lg border border-outline bg-paper p-gutter-lg";
+const CARD = "rounded-lg border border-outline bg-paper p-gutter-md md:p-gutter-lg";
 const CARD_TITLE = "font-label text-label-sm uppercase tracking-[0.14em] text-mute";
 const ROW =
   "flex flex-col gap-gutter-xs sm:flex-row sm:items-center sm:justify-between sm:gap-gutter-md";
@@ -28,28 +28,14 @@ export default async function PengaturanPage() {
         <MobileHeader active="pengaturan" />
         <AppSidebar active="pengaturan" userName={displayName(user)} />
 
-        <main className="flex-1 min-w-0 px-gutter-md py-gutter-lg sm:px-gutter-lg lg:px-gutter-xl">
+        <main className="flex-1 min-w-0 px-gutter-md py-gutter-md sm:px-gutter-lg md:py-gutter-lg lg:px-gutter-xl">
           <div className="mx-auto w-full max-w-5xl flex flex-col gap-gutter-lg">
-            <header className="flex flex-wrap items-start justify-between gap-gutter-md">
-              <div>
-                <p className={CARD_TITLE}>Akun &amp; preferensi</p>
-                <h1 className="mt-gutter-xs font-headline text-headline-lg-mobile text-ink sm:text-headline-lg">
-                  Pengaturan
-                </h1>
-              </div>
-
-              <form action="/auth/signout" method="post">
-                <button
-                  type="submit"
-                  className="inline-flex h-9 items-center gap-gutter-xs rounded-full border border-outline px-gutter-md font-label text-label-lg text-ink transition-colors duration-state-change hover:bg-surface-muted"
-                >
-                  <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
-                    logout
-                  </span>
-                  Keluar
-                </button>
-              </form>
-            </header>
+            <div>
+              <p className={CARD_TITLE}>Akun &amp; preferensi</p>
+              <h1 className="mt-gutter-xs font-headline text-headline-lg-mobile text-ink sm:text-headline-lg">
+                Pengaturan
+              </h1>
+            </div>
 
             <div className="grid gap-gutter-lg lg:grid-cols-2 lg:items-start">
               <section className={CARD} aria-labelledby="akun-title">

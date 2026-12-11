@@ -16,7 +16,7 @@ type Totals = { hits: number; targets: number; falseClicks: number; perfect: num
 const EMPTY_TOTALS: Totals = { hits: 0, targets: 0, falseClicks: 0, perfect: 0 };
 
 const PILL =
-  "inline-flex h-9 items-center gap-gutter-xs rounded-full px-gutter-md font-label text-label-lg";
+  "inline-flex h-10 md:h-9 items-center gap-gutter-xs rounded-full px-gutter-md font-label text-label-lg";
 
 function bare(word: string) {
   return word.replace(/[.,!?;:"]+$/, "");

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import RegisterForm from "@/components/auth/RegisterForm";
+import GoogleButton from "@/components/auth/GoogleButton";
 import "@/app/styles/register.css";
 
 export const metadata: Metadata = { title: "Voxly — Daftar" };
@@ -28,9 +29,14 @@ export default function RegisterPage() {
         <section className="bg-surface border border-outline rounded-lg p-gutter-md sm:p-gutter-xl shadow-sm">
           <div className="flex flex-col gap-gutter-xs mb-gutter-lg">
             <h1 className="font-headline text-headline-lg-mobile sm:text-headline-lg text-ink text-balance">Buat Akun Voxly</h1>
-            <p className="font-body text-body-md text-mute text-pretty">
-              Simpan streak harian, kata sulit, dan riwayat latihan Anda secara gratis.
-            </p>
+          </div>
+
+          <GoogleButton />
+
+          <div className="my-gutter-md flex items-center gap-gutter-sm" aria-hidden="true">
+            <span className="h-px flex-1 bg-outline" />
+            <span className="font-label text-label-sm text-mute">atau</span>
+            <span className="h-px flex-1 bg-outline" />
           </div>
 
           <RegisterForm />

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import VocabNav from "@/components/vocab/VocabNav";
+import ClearMistakesButton from "@/components/vocab/ClearMistakesButton";
 import { getCurrentUser } from "@/lib/auth/current-user";
 import { getMistakes } from "@/lib/vocab/service";
 import type { VocabMistake, VocabMode } from "@/lib/vocab/types";
@@ -78,15 +79,18 @@ export default async function VocabMistakesPage() {
 
         {mistakes.length > 0 ? (
           <>
-            <Link
-              href="/vocab/session?focus=mistakes"
-              className="mt-gutter-lg inline-flex h-11 items-center gap-gutter-sm rounded-full bg-primary px-gutter-md font-label text-label-lg text-on-primary transition-colors duration-state-change hover:bg-ink/90"
-            >
-              Latih ulang kata sulit
-              <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
-                arrow_forward
-              </span>
-            </Link>
+            <div className="mt-gutter-lg flex flex-wrap items-center gap-gutter-sm">
+              <Link
+                href="/vocab/session?focus=mistakes"
+                className="inline-flex h-11 items-center gap-gutter-sm rounded-full bg-primary px-gutter-md font-label text-label-lg text-on-primary transition-colors duration-state-change hover:bg-ink/90"
+              >
+                Latih ulang kata sulit
+                <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+                  arrow_forward
+                </span>
+              </Link>
+              <ClearMistakesButton />
+            </div>
             <p className="mt-gutter-xs font-label text-label-sm text-mute">
               Satu sesi melatih maksimal 6 kata, dimulai dari mode yang paling kamu butuhkan.
             </p>
