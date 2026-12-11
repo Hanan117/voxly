@@ -6,7 +6,7 @@ import { HEAR_TEXTS } from "@/lib/hear/texts";
 import { parsePassage, scoreSelection, sentenceRange } from "@/lib/hear/scoring.mjs";
 import { readPrefs, SPEED_RATE, type Speed, type Voice } from "@/lib/settings/prefs";
 
-const PLAY_LIMIT = 3;
+const PLAY_LIMIT = 2;
 const SLOW_RATE = 0.8;
 const BEST_KEY = "voxly:hear:best";
 
@@ -227,14 +227,11 @@ export default function HearWorkspace() {
       </header>
 
       <main className="mx-auto w-full max-w-3xl px-gutter-md py-gutter-xl sm:px-gutter-lg">
-        <p className="font-label text-label-sm uppercase tracking-[0.14em] text-mute">
-          Latihan mendengar
-        </p>
         <h1 className="mt-gutter-xs font-headline text-headline-lg-mobile text-ink sm:text-headline-lg">
           Hear
         </h1>
         <p className="mt-gutter-sm max-w-xl font-body text-body-lg text-mute">
-          Putar audio maksimal 3×, lalu klik kata yang tidak sesuai dengan yang diucapkan.
+          Putar audio maksimal 2×, lalu klik kata yang tidak sesuai dengan yang diucapkan.
         </p>
 
         {error ? (
@@ -424,10 +421,6 @@ export default function HearWorkspace() {
                 </ul>
               </div>
             ) : null}
-
-            <p className="mt-gutter-sm font-label text-label-sm text-mute">
-              P = putar · ←/→ pindah kata · Enter pilih
-            </p>
           </section>
         )}
       </main>

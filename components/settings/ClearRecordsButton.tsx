@@ -53,7 +53,7 @@ export default function ClearRecordsButton() {
         <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
           delete
         </span>
-        Hapus rekor lokal
+        Hapus rekor
       </button>
     </div>
   );

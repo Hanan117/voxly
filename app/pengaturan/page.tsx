@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getCurrentUser } from "@/lib/auth/current-user";
+import { displayName, getCurrentUser } from "@/lib/auth/current-user";
 import AppSidebar, { MobileHeader } from "@/components/shell/AppSidebar";
 import ResetVocabButton from "@/components/vocab/ResetVocabButton";
 import AudioSettings from "@/components/settings/AudioSettings";
@@ -26,7 +26,7 @@ export default async function PengaturanPage() {
     >
       <div className="min-h-[100dvh] w-full flex flex-col md:flex-row">
         <MobileHeader active="pengaturan" />
-        <AppSidebar active="pengaturan" />
+        <AppSidebar active="pengaturan" userName={displayName(user)} />
 
         <main className="flex-1 min-w-0 px-gutter-md py-gutter-lg sm:px-gutter-lg lg:px-gutter-xl">
           <div className="mx-auto w-full max-w-5xl flex flex-col gap-gutter-lg">
@@ -91,9 +91,6 @@ export default async function PengaturanPage() {
                     <div className={ROW}>
                       <div>
                         <p className="font-label text-label-lg text-ink">Reset progres Vocab</p>
-                        <p className="font-body text-body-md text-mute">
-                          Semua kata kembali ke status baru.
-                        </p>
                       </div>
                       <ResetVocabButton />
                     </div>
@@ -101,9 +98,6 @@ export default async function PengaturanPage() {
                     <div className={`${ROW} border-t border-outline pt-gutter-md`}>
                       <div>
                         <p className="font-label text-label-lg text-ink">Rekor lokal</p>
-                        <p className="font-body text-body-md text-mute">
-                          Skor terbaik Hear dan Say di browser ini.
-                        </p>
                       </div>
                       <ClearRecordsButton />
                     </div>

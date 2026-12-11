@@ -13,6 +13,10 @@ function decode(value: string | null) {
   }
 }
 
+export function displayName(user: Pick<CurrentUser, "name" | "email">) {
+  return user.name.trim() || user.email.split("@")[0] || "Pengguna";
+}
+
 export async function getCurrentUser(): Promise<CurrentUser> {
   const headerStore = headers();
   const id = headerStore.get("x-voxly-user-id");

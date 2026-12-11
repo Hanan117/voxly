@@ -343,7 +343,6 @@ export default function SayWorkspace() {
       </header>
 
       <main className="mx-auto w-full max-w-3xl px-gutter-md py-gutter-xl sm:px-gutter-lg">
-        <p className="font-label text-label-sm uppercase tracking-[0.14em] text-mute">Baca nyaring</p>
         <h1 className="mt-gutter-xs font-headline text-headline-lg-mobile text-ink sm:text-headline-lg">
           Say
         </h1>

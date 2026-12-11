@@ -1,5 +1,6 @@
 import { Fragment, type CSSProperties } from "react";
 import type { Metadata } from "next";
+import { displayName, getCurrentUser } from "@/lib/auth/current-user";
 import PillarCards from "@/components/library/PillarCards";
 import AppSidebar, { MobileHeader } from "@/components/shell/AppSidebar";
 import "@/app/styles/library.css";
@@ -8,7 +9,9 @@ export const metadata: Metadata = { title: "Voxly — Library (Natural)" };
 
 const HEADLINE = ["Bagaimana", "pelajar", "menguasai", "bahasa", "Inggris", "bersama", "Voxly"];
 
-export default function LibraryPage() {
+export default async function LibraryPage() {
+  const user = await getCurrentUser();
+
   return (
     <div
       className="w-full bg-surface text-ink"
@@ -16,7 +19,7 @@ export default function LibraryPage() {
     >
       <div className="min-h-[100dvh] w-full flex flex-col md:flex-row">
         <MobileHeader active="library" />
-        <AppSidebar active="library" />
+        <AppSidebar active="library" userName={displayName(user)} />
 
         {/* Main Content */}
         <main className="stage-wrap flex-1 min-w-0">
